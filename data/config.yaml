@@ -1,0 +1,28 @@
+# Hermes Agent — brand-outreach agent configuration.
+# Reference: https://hermes-agent.nousresearch.com/docs/user-guide/configuration
+# Bind-mounted to /opt/data/config.yaml. Secrets live in data/.env.
+
+model:
+  # Served via OpenRouter. Requires OPENROUTER_API_KEY in data/.env.
+  # Alternatives: anthropic/claude-opus-4.8 (max quality, higher cost),
+  # ~anthropic/claude-sonnet-latest (auto-tracks newest Sonnet). Confirm slugs at openrouter.ai/models.
+  default: "owl-alpha"
+  provider: "openrouter"
+
+web:
+  # No key required. Switch to firecrawl (with FIRECRAWL_API_KEY) for page extraction and crawling.
+  backend: duckduckgo
+
+outreach:
+  # Instagram is always draft-only. Email is draft-only in this mode (no auto-send).
+  email_mode: draft
+  # Env var name holding the pipeline Google Sheet ID.
+  pipeline_sheet_id_env: PIPELINE_SHEET_ID
+  # First-touch pitches propose a collaboration without a hard price.
+  quote_rate_in_first_pitch: false
+  # Creator follow-up cadence.
+  followup:
+    first_after_business_days: 6
+    second_after_business_days: 8
+    max_followups: 2
+    reengage_after_months: 3

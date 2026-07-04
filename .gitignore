@@ -1,0 +1,17 @@
+.claude/
+
+CLAUDE.md
+PRD-Hermes.md
+
+# Secrets and runtime state
+data/.env
+data/memories/
+data/sessions/
+data/logs/
+
+# Generated research (keep the folder's README)
+data/skills/outreach/brands/*
+!data/skills/outreach/brands/README.md
+
+# Filled-in profile may contain personal data
+data/skills/outreach/_profile/
